@@ -1,17 +1,26 @@
-import CurrencyConverter from "./Components/CurrencyConverter";
+
+import {BrowserRouter, Route, Routes} from "react-router-dom"
+import NavBar from "./Components/NavBar";
+import CreateBlog from "./Components/CreateBlog";
+import Home from "./Components/Home";
+import { BlogProvider } from "./store/BlogContext";
 
 function App() {
   return (
-    <>
-    <div className="min-h-screen bg-gray-100"
+    
+    <BrowserRouter>
+    <BlogProvider>
+    <NavBar/>
+    <div className="min-h-screen bg-gray-100 py-8"
     >
-     <div className="py-8">
-      <h1 className="text-3xl font-bold text-center text-gray-800 mb-8">Currency Exchange</h1>
-      <CurrencyConverter />
-      </div> 
-
-    </div>
-    </>
+      <Routes>
+        <Route path="/" element ={<Home/>}/>
+        <Route path="/create-blog" element ={<CreateBlog/>}/>
+      </Routes>
+     </div>
+     </BlogProvider>
+    </BrowserRouter>
+  
     
 
 )
